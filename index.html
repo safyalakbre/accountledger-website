@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دفتر الحسابات — Account Ledger | الموقع الرسمي</title>
+  <meta name="description" content="دفتر الحسابات (Account Ledger): تطبيق Android شخصي لإدارة الديون والمستحقات بين الأشخاص محليًا دون إنترنت، مشفّر بالكامل، يدعم تعدد العملات والعربية والإنجليزية.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-a.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-initial-lang="ar" data-default-dir="rtl">
+  <a class="skip-link" href="#main">تخطي إلى المحتوى / Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="assets/logo-a.svg" alt="دفتر الحسابات — Account Ledger" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-title">دفتر الحسابات — Account Ledger</span>
+          <span class="brand-sub">app.daftaralhisabat.accountledger</span>
+        </span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary Navigation">
+          <a href="./" aria-current="page">الرئيسية / Home</a>
+          <a href="privacy/">الخصوصية / Privacy</a>
+          <a href="terms/">الشروط / Terms</a>
+          <a href="support/">الدعم / Support</a>
+        </nav>
+        <div class="controls" role="group" aria-label="Language and theme">
+          <button type="button" class="pill-btn" data-set-lang="ar" aria-pressed="true">العربية</button>
+          <button type="button" class="pill-btn" data-set-lang="en" aria-pressed="false">English</button>
+          <button type="button" class="pill-btn" data-set-lang="both" aria-pressed="false">كلاهما / Both</button>
+          <button type="button" class="pill-btn" data-toggle-theme aria-pressed="false" title="تبديل المظهر / Toggle theme">◐</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- ARABIC CONTENT -->
+    <div class="lang-block" data-lang="ar" lang="ar" dir="rtl">
+      <section class="hero">
+        <div class="hero-top">
+          <img src="assets/logo-a.svg" alt="شعار دفتر الحسابات" width="56" height="56">
+          <div>
+            <h1>دفتر الحسابات — إدارة الديون والمستحقات بين الأشخاص بدقة وخصوصية</h1>
+          </div>
+        </div>
+        <p>تطبيق Android شخصي يعمل محليًا دون إنترنت (Offline-First) لتسجيل حسابات الأشخاص بقيود «لي» و«عليّ»، مع تعدد العملات الرسمية دون خلط أو تحويل صرف، وتشفير محلي كامل لقاعدة البيانات، بلا إعلانات وبلا أدوات تتبع.</p>
+        <div class="hero-badges">
+          <span class="badge">يعمل دون إنترنت</span>
+          <span class="badge">تشفير محلي SQLCipher</span>
+          <span class="badge">بلا إعلانات أو تتبع</span>
+          <span class="badge">عربي RTL وإنجليزي LTR</span>
+          <span class="badge">ميلادي وهجري أم القرى</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-white" href="privacy/">سياسة الخصوصية</a>
+          <a class="btn btn-outline-white" href="terms/">شروط الاستخدام</a>
+          <a class="btn btn-outline-white" href="support/">الدعم وحذف البيانات</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid">
+          <article class="card">
+            <h2>دقة مالية وحسابات مستقلة</h2>
+            <ul>
+              <li>دفتر واحد لحسابات أشخاص غير محدودة وقيود غير محدودة مجانًا.</li>
+              <li>تعدد العملات الرسمية (ISO 4217) بأرصدة مفصولة تمامًا ودون خلط أو تقريب صامت.</li>
+              <li>تحويلات بين الأشخاص بالعملة نفسها مع معاينة الطرفين والتحقق التاريخي من الرصيد المتاح.</li>
+              <li>تواريخ استحقاق وتذكيرات محلية وتخصيص يدوي مرن للتسديد الجزئي والكامل.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h2>خصوصية وأمان على جهازك</h2>
+            <ul>
+              <li>تشفير قاعدة البيانات المحلية بـ <strong>SQLCipher</strong> ومفتاح <strong>Android Keystore</strong> لكل المستخدمين.</li>
+              <li>قفل تطبيق اختياري مجاني (البصمة أو رمز الجهاز أو رمز PIN مستقل من 6 أرقام).</li>
+              <li>إخفاء معاينة التطبيقات الأخيرة وإخفاء تفاصيل الإشعارات افتراضيًا.</li>
+              <li>لا حساب إجباري ولا خادم خلفي يحتفظ ببياناتك المالية.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h2>النسخ الاحتياطي والتصدير</h2>
+            <ul>
+              <li>نسخ احتياطي محلي يدوي بصيغة <code>.ledgerbackup</code> مع تشفير اختياري قوي (<code>AES-256-GCM</code>).</li>
+              <li>نسخ سحابي اختياري ومجاني إلى حسابك الشخصي في Google Drive بصلاحية <code>drive.file</code> فقط (يدوي أو تلقائي مجدول باتجاه واحد).</li>
+              <li>تصدير ومشاركة التقارير بصيغ PDF وCSV ونص منسق باللغتين العربية والإنجليزية.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section card">
+        <h2>النسخة المجانية واشتراك Pro السنوي</h2>
+        <p>جميع الوظائف الأساسية لإدارة الحسابات والعملات والتحويلات والاستحقاقات والتصدير الأساسي والنسخ المحلي وGoogle Drive والأمان <strong>مجانية بالكامل دون حدود على عدد الأشخاص أو الحركات</strong>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الميزة</th>
+                <th>المجانية (Free)</th>
+                <th>Pro السنوي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>أشخاص وقيود بلا حدود، جميع العملات الرسمية، التحويلات، الاستحقاقات والتذكيرات</td>
+                <td>متاحة مجانًا</td>
+                <td>متاحة</td>
+              </tr>
+              <tr>
+                <td>التقارير الأساسية وتصدير PDF وCSV والنص المنسق</td>
+                <td>متاحة مجانًا</td>
+                <td>متاحة</td>
+              </tr>
+              <tr>
+                <td>النسخ الاحتياطي المحلي وGoogle Drive (يدوي وتلقائي) والقفل والتشفير</td>
+                <td>متاحة مجانًا</td>
+                <td>متاحة</td>
+              </tr>
+              <tr>
+                <td>تخصيص التقارير بالشعار واسم النشاط وإزالة تذييل التطبيق، التصدير الجماعي، التقارير التحليلية المتقدمة، وألوان وقوالب إضافية</td>
+                <td>غير مشمولة</td>
+                <td>مشمولة</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-info">
+          <strong>تفاصيل اشتراك Pro:</strong> اشتراك سنوي متجدد تلقائيًا عبر Google Play (معرّف المنتج <code>daftar_alhisabat_pro</code>، الخطة السنوية <code>annual</code>) بسعر مرجعي <strong>$9.99 USD سنويًا</strong> (يُعرض السعر المحلي الفعلي داخل Google Play قبل التأكيد)، مع <strong>تجربة مجانية لمدة 14 يومًا</strong> (<code>trial-14-days</code>) للمستخدمين المؤهلين وفق سياسة Google Play. يمكنك إدارة الاشتراك أو إلغاؤه في أي وقت عبر Google Play، ولا يؤدي انتهاء الاشتراك أو إلغاؤه إلى حذف أو تقييد بياناتك المالية أبدًا.
+        </div>
+      </section>
+
+      <section class="section card">
+        <h2>بيانات المطور والتواصل</h2>
+        <p><strong>المطور / الناشر:</strong> Shawqi<br>
+        <strong>معرّف التطبيق:</strong> <code>app.daftaralhisabat.accountledger</code><br>
+        <strong>بريد الدعم والتواصل العام:</strong> <a href="mailto:shawqep@gmail.com">shawqep@gmail.com</a></p>
+      </section>
+    </div>
+
+    <hr class="lang-divider">
+
+    <!-- ENGLISH CONTENT -->
+    <div class="lang-block" data-lang="en" lang="en" dir="ltr">
+      <section class="hero">
+        <div class="hero-top">
+          <img src="assets/logo-a.svg" alt="Account Ledger Logo" width="56" height="56">
+          <div>
+            <h1>Account Ledger — Private, Accurate Personal Debt &amp; Receivable Tracking</h1>
+          </div>
+        </div>
+        <p>An offline-first Android ledger for tracking personal "Owed to me" and "I owe" balances across multiple official currencies without currency mixing, backed by full on-device database encryption, with zero ads and zero behavioral tracking.</p>
+        <div class="hero-badges">
+          <span class="badge">Offline-First</span>
+          <span class="badge">SQLCipher Encrypted</span>
+          <span class="badge">No Ads or Tracking</span>
+          <span class="badge">Arabic RTL &amp; English LTR</span>
+          <span class="badge">Gregorian &amp; Hijri Calendars</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-white" href="privacy/?lang=en">Privacy Policy</a>
+          <a class="btn btn-outline-white" href="terms/?lang=en">Terms of Use</a>
+          <a class="btn btn-outline-white" href="support/?lang=en">Support &amp; Data Deletion</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid">
+          <article class="card">
+            <h2>Accurate Multi-Currency Accounting</h2>
+            <ul>
+              <li>Unlimited people and unlimited financial entries included free.</li>
+              <li>Official ISO 4217 currencies with strictly separate balances and exact minor-unit arithmetic (no silent rounding or currency mixing).</li>
+              <li>Transfers between people in the same currency with two-party previews and historical available-balance validation.</li>
+              <li>Optional due dates, local reminders, and flexible manual partial or full settlement allocations.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h2>On-Device Privacy &amp; Security</h2>
+            <ul>
+              <li>Local database encrypted for all users with <strong>SQLCipher</strong> wrapped by an <strong>Android Keystore</strong> key.</li>
+              <li>Free optional App Lock (System Biometrics, Device Credential, or an independent 6-digit PIN).</li>
+              <li>Recents screen privacy cover and hidden notification details enabled by default.</li>
+              <li>No mandatory user account and no developer backend server storing your financial records.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h2>Backups &amp; Exports</h2>
+            <ul>
+              <li>Manual local <code>.ledgerbackup</code> files via Android SAF with optional strong password encryption (<code>AES-256-GCM</code>).</li>
+              <li>Free optional Google Drive backup restricted strictly to <code>drive.file</code> scope (manual or optional one-way scheduled backup).</li>
+              <li>Export and share Arabic/English PDF, CSV, and formatted text statements under your full control.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section card">
+        <h2>Free Core &amp; Optional Pro Annual Subscription</h2>
+        <p>Every core feature — unlimited accounts and entries, all official currencies, transfers, due reminders, standard PDF/CSV/text exports, local and Google Drive backups, and all security locks — is <strong>100% Free with no ads</strong>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Free</th>
+                <th>Pro Annual</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Unlimited people &amp; entries, all official currencies, transfers, due dates &amp; reminders</td>
+                <td>Included Free</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <td>Standard reports and PDF, CSV &amp; formatted text exports</td>
+                <td>Included Free</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <td>Local &amp; Google Drive backups (manual &amp; optional auto), encryption &amp; App Lock</td>
+                <td>Included Free</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <td>Custom report logo &amp; business name, app footer removal, batch export, advanced analytics reports, and extra themes/templates</td>
+                <td>Not included</td>
+                <td>Included</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-info">
+          <strong>Pro Subscription Details:</strong> Auto-renewing annual subscription billed through Google Play (Product ID <code>daftar_alhisabat_pro</code>, Base Plan <code>annual</code>) at a reference price of <strong>$9.99 USD/year</strong> (exact localized price is displayed by Google Play prior to purchase), with a <strong>14-day free trial</strong> (<code>trial-14-days</code>) for eligible new subscribers as determined by Google Play. You can manage or cancel anytime in Google Play. Canceling or ending Pro never locks or deletes your ledger data.
+        </div>
+      </section>
+
+      <section class="section card">
+        <h2>Developer &amp; Contact Information</h2>
+        <p><strong>Developer / Publisher:</strong> Shawqi<br>
+        <strong>Application ID:</strong> <code>app.daftaralhisabat.accountledger</code><br>
+        <strong>Public Support Email:</strong> <a href="mailto:shawqep@gmail.com">shawqep@gmail.com</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Shawqi — دفتر الحسابات (Account Ledger). No cookies, no ads, no tracking scripts on this website.</div>
+      <div class="footer-links">
+        <a href="privacy/">Privacy Policy / الخصوصية</a>
+        <a href="terms/">Terms of Use / الشروط</a>
+        <a href="support/">Support / الدعم</a>
+        <a href="mailto:shawqep@gmail.com">shawqep@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
