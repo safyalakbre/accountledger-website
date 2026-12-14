@@ -13,4 +13,4 @@ Public GitHub Pages website for **دفتر الحسابات — Account Ledger**
 ## Developer & Support Contact
 - **Developer / Publisher:** Shawqi
 - **Application ID:** `app.daftaralhisabat.accountledger`
-- **Public Support Email:** shawqep@gmail.com
+- **Public Support Email:** info@shawqi.net
