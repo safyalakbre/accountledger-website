@@ -49,7 +49,7 @@
         <span><strong>اسم التطبيق:</strong> دفتر الحسابات — Account Ledger</span>
         <span><strong>معرّف الحزمة:</strong> <code>app.daftaralhisabat.accountledger</code></span>
         <span><strong>المطور / الناشر:</strong> Shawqi</span>
-        <span><strong>تاريخ السريان / آخر تحديث:</strong> 14 ديسمبر 2026</span>
+        <span><strong>تاريخ السريان / آخر تحديث:</strong> 15 ديسمبر 2026</span>
         <span><strong>التواصل:</strong> <a href="mailto:info@shawqi.net">info@shawqi.net</a></span>
       </div>
 
@@ -76,9 +76,9 @@
                 <td>لا</td>
               </tr>
               <tr>
-                <td>النسخ السحابي الاختياري عبر Google Drive</td>
-                <td>مباشرةً بين جهازك وحسابك الشخصي في Google Drive عبر HTTPS وبصلاحية <code>drive.file</code> فقط</td>
-                <td>لا — لا يطّلع المطور على ملفاتك أو رموز OAuth</td>
+                <td>النسخ السحابي الاختياري عبر Google Drive (يدوي وتلقائي مجدول)</td>
+                <td>مباشرةً بين جهازك وحسابك الشخصي في Google Drive عبر HTTPS وبصلاحية <code>drive.file</code> فقط (ويُقرأ اسم وبريد الحساب محليًا لتثبيت هوية الحساب)</td>
+                <td>لا — لا يطّلع المطور على ملفاتك أو رموز OAuth أو بيانات حسابك</td>
               </tr>
               <tr>
                 <td>فوترة اشتراك Pro السنوي وتشخيصات مكتبة Google Play Billing</td>
@@ -100,7 +100,7 @@
         <ul>
           <li><strong>العمل المحلي دون إنترنت (Offline-First):</strong> صُمم التطبيق ليعمل محليًا بالكامل دون الحاجة إلى إنشاء حساب أو تسجيل دخول أو اتصال بالإنترنت لإدارة حساباتك وقيودك.</li>
           <li><strong>تشفير قاعدة البيانات:</strong> تُحفظ بيانات دفترك المالي محليًا داخل المساحة الخاصة للتطبيق في قاعدة بيانات مشفّرة باستخدام <strong>SQLCipher (AES-256)</strong> ومفتاح عشوائي مغلّف عبر <strong>Android Keystore (AES-256-GCM)</strong> لجميع المستخدمين.</li>
-          <li><strong>أرقام الهواتف والملاحظات:</strong> أرقام الهواتف اختيارية وتُحفظ ضمن ملف الشخص محليًا فقط، وتُستبعد تلقائيًا من التقارير وكشوف الحساب المصدرة.</li>
+          <li><strong>أرقام الهواتف والملاحظات:</strong> أرقام الهواتف اختيارية وتُحفظ ضمن ملف الشخص محليًا وتُستبعد تلقائيًا من التقارير وكشوف الحساب المصدرة؛ مع الإشارة إلى أنها تُدرج (عند تسجيلها) داخل ملفات النسخ الاحتياطي <code>.ledgerbackup</code> إذا اخترت إنشاء نسخة محلية أو رفع نسخة إلى Google Drive الخاص بك.</li>
           <li><strong>قفل التطبيق والخصوصية البصرية:</strong> يتيح التطبيق قفلًا اختياريًا مجانيًا (البصمة أو رمز قفل الجهاز أو رمز PIN مستقل من 6 أرقام محمي بـ <code>PBKDF2-HMAC-SHA256</code> بـ 600,000 دورة ومفتاح Keystore مستقل). لا يخزن التطبيق قوالب البصمة أو رمز قفل جهازك. كما يُفعل إخفاء معاينة التطبيقات الأخيرة وإخفاء الأسماء والمبالغ من الإشعارات افتراضيًا، مع خيار منع لقطات الشاشة.</li>
           <li><strong>تعطيل النسخ التلقائي لنظام Android:</strong> يعطّل التطبيق النسخ الاحتياطي التلقائي لنظام Android ونقل الجهاز لجهاز (<code>allowBackup="false"</code> وقواعد استبعاد صريحة) لقاعدة البيانات ومفاتيح التشفير وإعدادات القفل وإثبات الاشتراك، حتى تبقى النسخ تحت تحكمك الصريح فقط.</li>
         </ul>
@@ -109,11 +109,12 @@
       <section class="card section">
         <h2>3. النسخ الاحتياطي المحلي والسحابي الاختياري (Google Drive)</h2>
         <ul>
-          <li><strong>النسخ المحلي:</strong> يمكنك إنشاء ملفات نسخ احتياطي منطقية <code>.ledgerbackup</code> في الموقع الذي تختاره على جهازك عبر Android Storage Access Framework (SAF). التشفير اختياري (معطّل افتراضيًا مع تنبيه واضح للمخاطر عند إنشاء نسخة غير مشفّرة). عند تفعيل التشفير، يُستخدم <code>AES-256-GCM</code> و<code>PBKDF2-HMAC-SHA256</code> (600,000 دورة) بكلمة مرور تختارها بنفسك؛ ولا تُحفظ كلمة المرور ولا تُرسل للمطور ولا يمكن استرجاعها إذا نُسيت.</li>
+          <li><strong>النسخ المحلي:</strong> يمكنك إنشاء ملفات نسخ احتياطي منطقية <code>.ledgerbackup</code> في الموقع الذي تختاره على جهازك عبر Android Storage Access Framework (SAF). التشفير اختياري (معطّل افتراضيًا مع تنبيه واضح للمخاطر عند إنشاء نسخة غير مشفّرة). عند تفعيل تشفير النسخة <strong>اليدوية</strong>، يُستخدم <code>AES-256-GCM</code> و<code>PBKDF2-HMAC-SHA256</code> (600,000 دورة) بكلمة مرور تختارها بنفسك؛ ولا تُحفظ كلمة مرور النسخة اليدوية ولا تُرسل للمطور ولا يمكن استرجاعها إذا نُسيت.</li>
           <li><strong>النسخ السحابي الاختياري عبر Google Drive:</strong> ميزة اختيارية ومجانية بالكامل، لا تعمل إلا بعد ربط حسابك في Google صراحةً.
             <ul>
               <li>يطلب التطبيق أقل صلاحية ممكنة وهي <strong><code>https://www.googleapis.com/auth/drive.file</code> فقط</strong>، ما يقتصر على الملفات التي ينشئها التطبيق أو يفتحها داخل المجلد الظاهر <code>Account Ledger Backups</code> دون أي وصول لبقية ملفاتك في Google Drive.</li>
-              <li>يدعم التطبيق الرفع اليدوي، بالإضافة إلى خيار النسخ التلقائي المجدول باتجاه واحد عبر Android WorkManager (معطّل افتراضيًا، وتشفيره اختياري ومعطّل افتراضيًا، دون مزامنة ثنائية الاتجاه ودون حذف أو استعادة تلقائية).</li>
+              <li><strong>هوية حساب Google Drive وتثبيتها محليًا:</strong> عند ربط Google Drive، يقرأ التطبيق اسم العرض وعنوان البريد الإلكتروني لحسابك من Google Drive API (<code>displayName</code> و<code>emailAddress</code>) فقط لعرض الحساب المرتبط وتثبيت هويته محليًا حتى لا يرفع النسخ التلقائي إلى حساب Google آخر؛ ولا يُرسل أي منهما إلى خوادم المطور.</li>
+              <li><strong>محتوى النسخ السحابية وتشفير النسخ التلقائي المجدول:</strong> يدعم التطبيق الرفع اليدوي، بالإضافة إلى خيار النسخ التلقائي المجدول باتجاه واحد عبر Android WorkManager (معطّل افتراضيًا، وتشفيره اختياري ومعطّل افتراضيًا، دون مزامنة ثنائية الاتجاه ودون حذف أو استعادة تلقائية). يتضمن ملف <code>.ledgerbackup</code> المرفوع إلى مساحة Drive الخاصة بك بيانات دفترك (أسماء الأشخاص، أرقام الهواتف الاختيارية، الملاحظات والأوصاف، القيود والتحويلات والاستحقاقات والتذكيرات والعملات، وتفضيلات العرض القابلة للنقل بما فيها اسم النشاط الاختياري). وعندما تفعّل <strong>التشفير للنسخ التلقائي المجدول</strong>، يُحفظ اعتماد التشفير <strong>محليًا على جهازك فقط</strong> مغلّفًا بمفتاح <strong>Android Keystore معزول (<code>AES-256-GCM</code>)</strong> لتمكين تشفير النسخ في الخلفية، ويُمسح نهائيًا فور تعطيل النسخ التلقائي أو التحويل إلى الوضع غير المشفّر أو فصل Google Drive أو حذف الدفتر.</li>
               <li>تُنقل الملفات مباشرةً من جهازك إلى حسابك الشخصي في Google Drive عبر HTTPS (TLS). لا يستقبل المطور ولا يخزن ملفاتك ولا رموز OAuth الخاصة بك.</li>
               <li>تُستبعد مفاتيح تشفير الجهاز ورموز OAuth ورمز PIN وإعدادات القفل وإثبات ترخيص Pro من ملفات النسخ الاحتياطي.</li>
             </ul>
@@ -131,9 +132,9 @@
         <h2>5. اشتراك Pro السنوي والفوترة والتشخيصات</h2>
         <ul>
           <li><strong>لا إعلانات ولا أدوات تتبع:</strong> لا يتضمن التطبيق أي إعلانات، ولا حزم تحليلات خارجية (مثل Firebase Analytics)، ولا خدمات رفع تلقائي لتقارير الأعطال (مثل Crashlytics)، ولا بيع أو مشاركة لبيانات المستخدم مع جهات تسويق.</li>
-          <li><strong>اشتراك Pro السنوي عبر Google Play Billing:</strong> يوفر التطبيق اشتراكًا سنويًا اختياريًا متجددًا تلقائيًا (<code>daftar_alhisabat_pro</code> / الخطة السنوية <code>annual</code> بسعر مرجعي $9.99 USD سنويًا مع تجربة مجانية 14 يومًا <code>trial-14-days</code> للمؤهلين وفق Google Play). تتم جميع عمليات الدفع والتجديد والإلغاء والاسترداد حصريًا عبر <strong>Google Play</strong> وفق شروط Google وسياسة خصوصيتها.</li>
-          <li><strong>التحقق المحلي دون خادم خلفي:</strong> يتحقق التطبيق من حالة الاشتراك مباشرةً مع Google Play، ويحفظ إثباتًا محليًا مشفّرًا عبر Android Keystore للعمل دون اتصال ضمن <strong>نافذة تحقق دوري أقصاها 7 أيام</strong>. عند انتهاء الاشتراك أو إلغائه أو الحاجة لإعادة التحقق، تتوقف مزايا Pro فقط وتبقى جميع بياناتك المالية والوظائف المجانية متاحة بالكامل.</li>
-          <li><strong>الإفصاح الشفاف عن تشخيصات مكتبة الفوترة:</strong> لا يقوم التطبيق بتشغيل مكتبة Google Play Billing عند الإقلاع للمستخدمين المجانيين الذين لا يملكون اشتراكًا نشطًا أو معلقًا. أما عند فتح شاشة ترقية Pro أو وجود اشتراك نشط/معلق، فقد ترسل مكتبة <strong>Google Play Billing</strong> (عبر طبقة النقل الداخلية <code>datatransport</code>) بيانات تقنية/تشخيصية محدودة غير مالية مباشرةً إلى Google LLC لتشغيل وتأمين خدمة الفوترة. <strong>لا تتضمن هذه البيانات مطلقًا أي أسماء أشخاص أو أرصدة أو حركات أو ملاحظات من دفترك.</strong></li>
+          <li><strong>اشتراك Pro السنوي عبر Google Play Billing:</strong> يوفر التطبيق اشتراكًا سنويًا اختياريًا متجددًا تلقائيًا (<code>daftar_alhisabat_pro</code> / الخطة السنوية <code>annual</code> بسعر مرجعي $9.99 USD سنويًا مع تجربة مجانية 14 يومًا <code>trial-14-days</code> للمؤهلين وفق Google Play). تتم جميع عمليات الدفع والتجديد والإلغاء وفترة السماح وتعليق الدفع والطلبات المعلّقة والاسترداد حصريًا عبر <strong>Google Play</strong> وفق شروط Google وسياسة خصوصيتها. <strong>عند إلغاء الاشتراك يتوقف التجديد التلقائي فقط، وتستمر مزايا Pro فعّالة حتى انتهاء فترة الاستحقاق أو التجربة الحالية.</strong></li>
+          <li><strong>التحقق المحلي دون خادم خلفي:</strong> يتحقق التطبيق من حالة الاشتراك وسجل الشراء مباشرةً مع Google Play دون خادم خلفي، ويحفظ إثباتًا محليًا مشفّرًا عبر Android Keystore (يخزّن بصمة <code>SHA-256</code> فقط لرمز الشراء لا الرمز الخام) للعمل دون اتصال ضمن <strong>نافذة تحقق دوري أقصاها 7 أيام</strong>. عند انتهاء الاستحقاق أو الحاجة لإعادة التحقق، تتوقف مزايا Pro فقط وتبقى جميع بياناتك المالية والوظائف المجانية متاحة بالكامل.</li>
+          <li><strong>الإفصاح الشفاف عن تشخيصات مكتبة الفوترة وعدم وجود وصول للموقع:</strong> لا يقوم التطبيق بتشغيل مكتبة Google Play Billing عند الإقلاع للمستخدمين المجانيين الذين لا يملكون اشتراكًا نشطًا أو معلقًا، كما تُزال تبعيات الموقع الجغرافي (<code>play-services-location</code>) بنسبة 100% وقت البناء دون أي صلاحية موقع. أما عند فتح شاشة ترقية Pro أو وجود اشتراك نشط/معلق، فقد ترسل مكتبة <strong>Google Play Billing</strong> (عبر طبقة النقل الداخلية <code>datatransport</code>) بيانات تقنية/تشخيصية محدودة غير مالية مباشرةً إلى Google LLC لتشغيل وتأمين خدمة الفوترة. <strong>لا تتضمن هذه البيانات مطلقًا أي أسماء أشخاص أو أرصدة أو حركات أو ملاحظات من دفترك.</strong></li>
           <li><strong>التشخيص التقني الاختياري للدعم:</strong> تتيح شاشة «حول التطبيق والمساعدة» معاينة ملخص تقني منقّح بالكامل (إصدار التطبيق، إصدار Android، تفضيلات اللغة والمظهر، وحالة القفل دون أي بيانات مالية) لتختار يدويًا ما إذا كنت ترغب في إرساله عند مراسلة الدعم.</li>
         </ul>
       </section>
@@ -172,7 +173,7 @@
         <span><strong>App Name:</strong> Account Ledger (دفتر الحسابات)</span>
         <span><strong>Application ID:</strong> <code>app.daftaralhisabat.accountledger</code></span>
         <span><strong>Developer / Publisher:</strong> Shawqi</span>
-        <span><strong>Effective Date / Last Updated:</strong> December 14, 2026</span>
+        <span><strong>Effective Date / Last Updated:</strong> December 15, 2026</span>
         <span><strong>Contact:</strong> <a href="mailto:info@shawqi.net">info@shawqi.net</a></span>
       </div>
 
@@ -199,9 +200,9 @@
                 <td>No</td>
               </tr>
               <tr>
-                <td>Optional Google Drive backups</td>
-                <td>Transferred directly between your device and your own Google Drive over HTTPS using <code>drive.file</code> scope only</td>
-                <td>No — the developer never receives your files or OAuth tokens</td>
+                <td>Optional Google Drive backups (manual &amp; scheduled automatic)</td>
+                <td>Transferred directly between your device and your own Google Drive over HTTPS using <code>drive.file</code> scope only (Google account display name &amp; email are read locally strictly to display and pin the connected account)</td>
+                <td>No — the developer never receives your files, OAuth tokens, or account details</td>
               </tr>
               <tr>
                 <td>Pro annual subscription billing &amp; Play Billing SDK technical diagnostics</td>
@@ -223,7 +224,7 @@
         <ul>
           <li><strong>Offline-First Design:</strong> Account Ledger operates locally on your device for all core accounting features without requiring an account, sign-in, or internet connection.</li>
           <li><strong>On-Device Encryption:</strong> Your local ledger database is encrypted for all users using <strong>SQLCipher (AES-256)</strong> protected by a randomly generated key wrapped with <strong>Android Keystore (AES-256-GCM)</strong>.</li>
-          <li><strong>Optional Phone Numbers &amp; Notes:</strong> Phone numbers are optional, kept strictly inside person profiles on-device, and excluded from exported account statements and reports.</li>
+          <li><strong>Optional Phone Numbers &amp; Notes:</strong> Phone numbers are optional, kept inside person profiles on-device, and excluded from exported account statements and reports. When you explicitly create local or Google Drive backups, optional phone numbers and notes (if entered) are included inside the <code>.ledgerbackup</code> file saved to your chosen storage or Google Drive.</li>
           <li><strong>App Lock &amp; Visual Privacy:</strong> Optional free App Lock supports System Biometrics, Device Credential, or an independent 6-digit PIN protected with <code>PBKDF2-HMAC-SHA256</code> (600,000 iterations) and an isolated Android Keystore key. The app never stores your fingerprint templates or device passcode. Recents screen privacy cover and hidden notification details (no names or amounts) are enabled by default, alongside an optional screenshot-blocking setting.</li>
           <li><strong>Android Auto Backup &amp; D2D Excluded:</strong> Android Auto Backup and Device-to-Device transfer are explicitly disabled (<code>allowBackup="false"</code> plus explicit exclusion rules) for the database, encryption keys, PIN/security state, and subscription proofs so backups happen only with your explicit consent.</li>
         </ul>
@@ -232,11 +233,12 @@
       <section class="card section">
         <h2>3. Optional Local &amp; Google Drive Backups</h2>
         <ul>
-          <li><strong>Local Backups:</strong> You can export logical <code>.ledgerbackup</code> files to storage you pick via Android Storage Access Framework (SAF). Backup encryption is optional and disabled by default (with a clear risk notice before saving unencrypted backups). When enabled, backups are encrypted with <code>AES-256-GCM</code> and <code>PBKDF2-HMAC-SHA256</code> (600,000 iterations) using your chosen passphrase. Your passphrase is never stored or transmitted and cannot be recovered if forgotten.</li>
+          <li><strong>Local Backups:</strong> You can export logical <code>.ledgerbackup</code> files to storage you pick via Android Storage Access Framework (SAF). Backup encryption is optional and disabled by default (with a clear risk notice before saving unencrypted backups). When enabled for <strong>manual backups</strong>, backups are encrypted with <code>AES-256-GCM</code> and <code>PBKDF2-HMAC-SHA256</code> (600,000 iterations) using your chosen passphrase; manual backup passphrases are never stored or transmitted and cannot be recovered if forgotten.</li>
           <li><strong>Optional Google Drive Backup (<code>drive.file</code> Scope Only):</strong> Completely free and optional; disabled unless you explicitly connect your Google account.
             <ul>
               <li>The app requests strictly the minimum scope <strong><code>https://www.googleapis.com/auth/drive.file</code></strong>, granting access only to backup files created or opened by Account Ledger inside your visible <code>Account Ledger Backups</code> folder. It cannot see or modify other files in your Google Drive.</li>
-              <li>Supports manual upload, download, restore, and move-to-trash, plus optional one-way scheduled automatic backup via Android WorkManager (disabled by default; encryption optional and disabled by default; no two-way sync, no automatic deletion, and no automatic restore).</li>
+              <li><strong>Google Drive Account Identity Pinning:</strong> When you connect Google Drive, the app reads your Google account display name and email address via Google Drive API (<code>displayName</code> and <code>emailAddress</code>) solely to show the connected account and pin its identity locally so scheduled backups never upload to a different Google account. Neither value is sent to developer servers.</li>
+              <li><strong>Cloud Backup Contents &amp; Optional Encrypted Scheduled Backup:</strong> Supports manual upload, download, restore, and move-to-trash, plus optional one-way scheduled automatic backup via Android WorkManager (disabled by default; encryption optional and disabled by default; no two-way sync, no automatic deletion, and no automatic restore). Uploaded <code>.ledgerbackup</code> files contain your ledger data (person names, optional phone numbers, notes/descriptions, entries, transfers, dues, settlements, reminders, currencies, and portable display preferences including optional business display name). If you enable <strong>encryption for scheduled automatic backups</strong>, the encryption credential is stored <strong>locally on your device only</strong>, wrapped with an isolated <strong>Android Keystore key (<code>AES-256-GCM</code>)</strong> to allow background encryption, and is permanently erased when you disable automatic backup, switch to unencrypted mode, disconnect Google Drive, or wipe the ledger.</li>
               <li>Backups are sent directly from your device to your own Google Drive over HTTPS (TLS). The developer cannot access your Drive account, backup files, or OAuth tokens.</li>
               <li>Backup files never include device Keystore keys, OAuth tokens, App Lock PIN/settings, or Pro entitlement proofs.</li>
             </ul>
@@ -254,9 +256,9 @@
         <h2>5. Pro Annual Subscription, Billing &amp; Diagnostics</h2>
         <ul>
           <li><strong>Zero Ads &amp; Zero Behavioral Tracking:</strong> Account Ledger contains no advertising SDKs, no third-party analytics SDKs (such as Firebase Analytics), and no automatic third-party crash reporting SDKs (such as Crashlytics). We do not sell, rent, or share user data with advertisers or data brokers.</li>
-          <li><strong>Pro Annual Subscription via Google Play Billing:</strong> The app offers an optional auto-renewing annual Pro subscription (Product ID <code>daftar_alhisabat_pro</code>, Base Plan <code>annual</code>, reference price $9.99 USD/year with localized pricing shown by Google Play before purchase) and an optional <strong>14-day free trial</strong> (<code>trial-14-days</code>) for Google Play-eligible new subscribers. All payments, renewals, cancellations, and refunds are processed solely by <strong>Google Play</strong> under Google's terms and privacy policy.</li>
-          <li><strong>Client-Only Verification &amp; Data Ownership:</strong> Subscription status is verified directly with Google Play without a developer backend server, with a bounded <strong>7-day offline verification window</strong> stored locally via Android Keystore. Ending, canceling, refunding, or pausing Pro never deletes or restricts access to your financial data or Free features.</li>
-          <li><strong>Google Play Billing SDK Technical Diagnostics Disclosure:</strong> For purely Free users with no active or pending subscription proof, the app does not initialize Google Play Billing on startup. When you open the Pro subscription screen or maintain an active/pending subscription, the <strong>Google Play Billing Library</strong> (including its internal transport layer <code>com.google.android.datatransport</code>) may transmit limited, non-financial technical and diagnostic billing signals directly to Google LLC to operate and secure billing transactions. <strong>No financial ledger data, person names, balances, amounts, or notes are ever included.</strong></li>
+          <li><strong>Pro Annual Subscription via Google Play Billing:</strong> The app offers an optional auto-renewing annual Pro subscription (Product ID <code>daftar_alhisabat_pro</code>, Base Plan <code>annual</code>, reference price $9.99 USD/year with localized pricing shown by Google Play before purchase) and an optional <strong>14-day free trial</strong> (<code>trial-14-days</code>) for Google Play-eligible new subscribers. All payments, renewals, cancellations, grace periods, account holds, pending transactions, and refunds are processed solely by <strong>Google Play</strong> under Google's terms and privacy policy. <strong>When you cancel a subscription, auto-renewal stops while Pro features remain active until the end of your current paid or trial entitlement period.</strong></li>
+          <li><strong>Client-Only Verification &amp; Data Ownership:</strong> Subscription status and purchase history are verified directly with Google Play without a developer backend server, with a bounded <strong>7-day offline verification window</strong> stored locally via Android Keystore (storing only a <code>SHA-256</code> hash of the purchase token, never the raw token). Once your entitlement period ends or requires re-verification, only Pro features pause while all financial data and Free features remain fully accessible.</li>
+          <li><strong>Google Play Billing SDK Technical Diagnostics Disclosure &amp; Zero Location Access:</strong> For purely Free users with no active or pending subscription proof, the app does not initialize Google Play Billing on startup, and location dependencies (<code>play-services-location</code>) are 100% stripped at build time with zero location permissions. When you open the Pro subscription screen or maintain an active/pending subscription, the <strong>Google Play Billing Library</strong> (including its internal transport layer <code>com.google.android.datatransport</code>) may transmit limited, non-financial technical and diagnostic billing signals directly to Google LLC to operate and secure billing transactions. <strong>No financial ledger data, person names, balances, amounts, or notes are ever included.</strong></li>
           <li><strong>Optional User-Initiated Support Diagnostics:</strong> In <em>Settings → About &amp; Help</em>, you may optionally preview a strictly sanitized non-financial technical summary (app version, Android API level, language/theme/calendar settings, and lock status — zero names, amounts, or keys) and decide manually whether to email it to support.</li>
         </ul>
       </section>
